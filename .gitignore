@@ -1,0 +1,11 @@
+# Never commit encrypted or decrypted data - code only
+*.enc
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Windows
+Thumbs.db
+desktop.ini
