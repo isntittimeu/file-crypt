@@ -2,9 +2,9 @@
 setlocal
 title File Crypt
 rem ------------------------------------------------------------------
-rem  file_crypt.bat - launcher for file_crypt.py
+rem  file_crypt.bat - launcher for file_crypt.py  (v1.1.0)
 rem
-rem  - Double-click: menu asks Encrypt / Encrypt+delete / Decrypt / Self-test
+rem  - Double-click: menu
 rem  - Drag and drop files/folders onto this .bat:
 rem      .enc files are decrypted, everything else is encrypted
 rem      (drag-and-drop never deletes originals)
@@ -45,23 +45,40 @@ rem ---------- Menu mode ----------
 :menu
 cls
 echo ==========================================
-echo              FILE CRYPT
+echo              FILE CRYPT  v1.1
 echo ==========================================
-echo   1. Encrypt a file or folder (keep original)
+echo   SINGLE FILE OR FOLDER
+echo   1. Encrypt (keep original)
 echo   2. Encrypt and DELETE the original
 echo   3. Decrypt a .enc file
-echo   4. Self-test (check this PC is set up)
-echo   5. Exit
+echo.
+echo   BATCH - EVERY FILE IN A FOLDER SEPARATELY
+echo   4. Batch encrypt (.enc next to each file)
+echo   5. Batch encrypt with HIDDEN names
+echo   6. Batch decrypt a folder of .enc files
+echo.
+echo   7. Self-test (check this PC is set up)
+echo   8. Exit
 echo.
 set "CHOICE="
 set "EXTRA="
-set /p "CHOICE=Choose 1-5: "
+set /p "CHOICE=Choose 1-8: "
 if "%CHOICE%"=="1" set "MODE=encrypt" & goto askpath
 if "%CHOICE%"=="2" set "MODE=encrypt" & set "EXTRA=--delete-original" & goto askpath
 if "%CHOICE%"=="3" set "MODE=decrypt" & goto askpath
-if "%CHOICE%"=="4" goto selftest
-if "%CHOICE%"=="5" exit /b 0
+if "%CHOICE%"=="4" set "MODE=encrypt-batch" & goto askdelete
+if "%CHOICE%"=="5" set "MODE=encrypt-batch" & set "EXTRA=--hide-names" & goto askdelete
+if "%CHOICE%"=="6" set "MODE=decrypt-batch" & goto askpath
+if "%CHOICE%"=="7" goto selftest
+if "%CHOICE%"=="8" exit /b 0
 goto menu
+
+:askdelete
+echo.
+set "DEL="
+set /p "DEL=Delete each original after it is encrypted and verified? (Y/N): "
+if /i "%DEL%"=="Y" set "EXTRA=%EXTRA% --delete-original"
+goto askpath
 
 :selftest
 echo.
